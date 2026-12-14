@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>直播经营 · 运营工作台（FS11）</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f3f6fa;--card:#ffffff;--ink:#162c45;--muted:#536982;--line:#dbe3ef;
+  --navy:#122f50;--brand:#0f635e;--blue:#1252b8;--blue-bg:#eaf2ff;
+  --ok:#056956;--ok-bg:#dcf4ea;--warn:#8b4700;--warn-bg:#fff3dd;
+  --err:#a3202a;--err-bg:#fdebec;
+}
+body{margin:0;font:15px/1.58 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+button,a,summary,select,input{font:inherit}
+button,a,summary{cursor:pointer}
+button,a{color:inherit;text-decoration:none}
+button{border:1px solid transparent;background:none;padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e19b15;outline-offset:3px}
+header{background:#ffffff;border-bottom:1px solid #dae3ec;position:sticky;top:0;z-index:10}
+main,.bar{margin:auto;max-width:1080px;padding:0 24px}
+.bar,.row,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:62px;font-weight:700;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-size:23px;color:#d01d37;letter-spacing:-1px;margin-right:10px}
+.tag{font-size:12px;font-weight:600;color:#245993;background:var(--blue-bg);padding:5px 10px;border-radius:6px;white-space:nowrap}
+.sim-ribbon{background:#fff3d6;color:#744100;border-bottom:1px solid #f0d79c;text-align:center;font-size:13px;font-weight:600;padding:7px 14px}
+.hero{margin:22px 0 20px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#112c4b 0%,#174268 100%);padding:26px 28px}
+.hero p{color:#c9dcf2;margin:6px 0 16px;max-width:760px}
+.hero small{font-weight:600;color:#7ae7c7;letter-spacing:1px}
+h1{font-size:26px;margin:6px 0 4px;line-height:1.35}
+h2{font-size:19px;margin:0;line-height:1.35}
+h3{font-size:16px;margin:0;line-height:1.35}
+p{font-size:14px;color:var(--muted);line-height:1.62;margin:7px 0}
+.buttons,.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.primary,.line,.btn,.source a,.quiet{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;min-height:44px;padding:8px 16px;font-weight:600;font-size:14px;transition:filter .15s}
+.primary{background:#99f5db;color:#103a3c}
+.line{color:#fff;border:1px solid #7fa0c4}
+.btn{background:#edf3fc;color:#124d96;border:1px solid #c9d9ee}
+.btn.solid{background:#0f635e;color:#fff;border-color:#0f635e}
+.btn.blue{background:#095dc4;color:#fff;border-color:#095dc4}
+.btn.warn{background:#fff1d6;color:#854400;border-color:#e5c285}
+.btn.danger{background:#fdebec;color:#9b1c26;border-color:#ebb8bd}
+.btn.active,.pick button[aria-pressed=true]{background:#153755;color:#fff;border-color:#153755}
+button:hover:not(:disabled),a:hover{filter:brightness(.95)}
+button:disabled{opacity:.52;cursor:not-allowed}
+.box,.source,.tile{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:20px}
+.box{margin:0 0 18px}
+.box h2{margin-bottom:4px}
+.small{font-size:12px;color:#c1d4ed;margin-top:14px}
+.muted,footer,.source small{font-size:13px;color:#556b85}
+.notice{padding:13px 15px;background:var(--warn-bg);border-left:4px solid #c67c10;color:var(--warn);border-radius:8px;margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+.notice.ok{background:var(--ok-bg);border-color:#087e64;color:var(--ok)}
+.notice.err{background:var(--err-bg);border-color:#c22d39;color:var(--err)}
+.tip{padding:12px 14px;background:var(--warn-bg);color:#774112;border-radius:10px;margin-top:12px;font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.tile{display:flex;flex-direction:column;gap:8px;padding:16px}
+.tile .btn-row{margin-top:auto;padding-top:6px}
+.account{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{font-size:12px;font-weight:700;color:#0a5ec2;letter-spacing:.6px}
+.state{font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;background:#eef2f7;color:#50647b;white-space:nowrap}
+.state[data-v=READY]{background:var(--ok-bg);color:var(--ok)}
+.state[data-v=ERROR]{background:var(--warn-bg);color:var(--warn)}
+.state[data-v=STOPPED]{background:#f1f3f6;color:#5c6b7a}
+.metrics,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metric,.tiles div{border-radius:10px;background:#f1f5fa;padding:12px 14px;color:var(--muted);font-size:13px}
+.metric strong,.tiles b{display:block;color:#123458;font-size:21px;font-variant-numeric:tabular-nums;margin-top:2px}
+#ledgerWrap{overflow-x:auto;margin:12px 0}
+table.grid{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}
+table.grid th,table.grid td{border-bottom:1px solid #e3eaf2;padding:11px 8px;white-space:nowrap}
+table.grid th{font-size:13px;color:#54708c;background:#f7fafe}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#e5f6ee;color:#066752}
+.pill.wait{background:#fff0d9;color:#8f4900}
+.pill.aux{background:#eaf1fb;color:#275285}
+#nine{border-top:4px solid #087e73}
+#workbench{border-top:4px solid #095dc4}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.pick button{font-size:14px;padding:9px 12px;min-height:42px;border-radius:8px;background:#e7f1fc;color:#1458a0;font-weight:600;flex:1 1 150px;border:1px solid #c9dcf5}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick section{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:15px;background:#f5f8fc;border:1px solid #e1eaf5;border-radius:10px;min-width:0}
+.quick b{font-size:23px;line-height:1.35;color:#142c46;font-variant-numeric:tabular-nums}
+.quick em{font-style:normal;font-weight:600;font-size:14px;color:var(--ok);background:var(--ok-bg);border:1px solid #b8e2d3;border-radius:6px;padding:5px 9px}
+.quick em.hold{color:var(--warn);background:var(--warn-bg);border-color:#efd09a}
+.quick small{color:#44607d;font-size:13px;font-variant-numeric:tabular-nums}
+.quick button{margin-top:auto}
+#clipmsg{color:var(--ok);font-size:14px;font-weight:600;margin-top:10px;min-height:20px}
+.practice-box{margin-top:16px;padding:16px;background:#f8fbff;border:1px solid #cde0f5;border-radius:12px}
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.pcell{background:#fff;border:1px solid #d3e1f0;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pcell.active-target{border-color:#0b7e6d;background:#f3fcf8}
+.pcell label{font-size:13px;font-weight:700;color:#173859;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pcell .coord{font-size:12px;padding:2px 7px;border-radius:5px;background:#dcf4ea;color:#056956}
+.pcell .coord.blank{background:#fff0d9;color:#8e4900}
+.pcell input{width:100%;padding:9px 10px;border:1px solid #b7cadf;border-radius:7px;font-size:15px;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink)}
+.pcell .fb{font-size:12.5px;min-height:18px;line-height:1.45;color:var(--muted)}
+.pcell .fb.ok{color:var(--ok);font-weight:600}
+.pcell .fb.err{color:var(--err);font-weight:600}
+.fieldHint{border-left:3px solid #3c9280;padding:6px 10px;margin:7px 0;background:#f3f8fa;font-size:14px;color:#1d3b57;border-radius:0 6px 6px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 22px}
+.source{padding:18px}
+.source a,.quiet{color:var(--blue);background:var(--blue-bg);padding:7px 12px}
+.title{justify-content:flex-start}
+.mark{width:40px;height:40px;display:grid;place-items:center;background:var(--tone);color:#fff;font-size:19px;font-weight:700;border-radius:11px;flex-shrink:0}
+.source .sub{font-size:12px;color:#62758b}
+.source .blank-warn{background:#fff4df;border:1px solid #f0cfa0;color:#804400;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+summary{color:var(--blue);padding:8px 0;font-size:14px;font-weight:600;min-height:40px}
+summary::marker{color:#3473bc}
+.status{color:#344f70;font-size:14px;padding:12px 0;border-bottom:1px solid #e5ebf3;overflow-wrap:anywhere}
+.status:last-child{border:0}
+.status strong{color:#142e4b;font-size:15px}
+.list{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.list span{flex:1 1 95px}
+.list b{display:block;color:#193755}
+.measure{color:#193955;padding-top:6px;font-size:14px}
+.outcome{background:#e7f8f1;padding:12px 15px;border-radius:8px;margin:12px 0;color:#11533d;font-weight:600}
+.result,#workbench,#nine,#ledgerSection,#links,#attendPanel{scroll-margin-top:76px}
+.result:focus{outline:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.toolbar button{border-radius:8px;padding:10px 14px;min-height:44px;font-size:14px;background:#edf3fc;color:#115599;font-weight:600;border:1px solid #c9d9ee}
+.toolbar .run{background:#1657b2;color:#fff;border-color:#1657b2}
+.attend-panel{margin-top:14px;padding:16px;background:#f7fafe;border:1px solid #c8daef;border-radius:12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.form-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#274463}
+.form-grid input,.form-grid select{padding:9px 10px;border:1px solid #b5c8dc;border-radius:7px;background:#fff;color:var(--ink);font-size:14px}
+.check-line{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#274463;margin:10px 0;cursor:pointer}
+.check-line input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.local-strip{margin-top:14px;padding:14px 16px;background:#f4f7fb;border:1px dashed #b9cce0;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{text-align:center;padding:14px 0 36px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+  .steps,.quick,.practice-grid,.cards,.form-grid{grid-template-columns:1fr}
+  table.grid,table.grid tbody,table.grid tr,table.grid td{display:block;width:100%}
+  table.grid thead{display:none}
+  table.grid tr{border:1px solid #d6e1ee;border-radius:10px;padding:10px 12px;margin:9px 0;background:#fff}
+  table.grid td{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:normal;padding:4px 0;border-bottom:1px dashed #ebf0f6;text-align:right;overflow-wrap:anywhere}
+  table.grid td:last-child{border:0}
+  table.grid td:before{content:attr(data-label);color:#58708a;font-size:13px;white-space:nowrap;text-align:left}
+}
+@media(max-width:690px){
+  main,.bar{padding:0 14px}
+  .logo{font-size:20px;margin-right:6px}
+  .hero{padding:18px;margin:14px 0 16px}
+  h1{font-size:22px}
+  h2{font-size:17px}
+  .box,.source,.tile{padding:15px}
+  .primary,.line{padding:8px 12px;flex:1 1 130px;white-space:nowrap}
+  .metrics,.tiles{gap:7px}
+  .metric,.tiles div{padding:10px 8px}
+  .metric strong,.tiles b{font-size:18px}
+  .local-strip a{width:100%}
+}
+@media(max-width:372px){
+  .primary,.line,.btn{padding:8px 10px;font-size:13px}
+  .hero{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="sim-ribbon">线上运营测试工作台（FS11）· 全程脱敏模拟数据 · 不读取真实账号 · 不写入真实飞书</div>
+<header>
+  <div class="bar">
+    <div><b class="logo">TCL</b><span>直播经营工作台</span></div>
+    <span class="tag">FS11 · 手机/电脑通用测试版</span>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <small>抖音　/　家电官方旗舰店 · 单间试点</small>
+    <h1>线上完整运营工作台与核对演练</h1>
+    <p>无需安装本地私有包，手机或任意电脑打开本页即可体验双端登录联动、按排班自动登记表、浏览器端 Excel/CSV/待填清单导出、在线复制粘贴练习格，以及表头改名与公式冲突拦截演练。</p>
+    <div class="buttons">
+      <button id="quickAutoDemo" class="primary" type="button">一键演示自动登记</button>
+      <button id="demo" class="line" type="button">演练自动填表（18 格校验）</button>
+      <a class="line" href="#links">查看官方入口</a>
+    </div>
+    <div class="small">统一模拟口径：P0 ¥17.00 / P1 ¥323.00 / P2 ¥110.00（合计 ¥450.00）· 真实零值 0.00 保留 · 缺数留空不填 0</div>
+  </section>
+
+  <!-- 区块 1：双端登录联动区（还原 FS07） -->
+  <section id="workbench" class="box">
+    <div class="row" style="flex-wrap:wrap">
+      <div>
+        <h2>双端登录与自动登记工作台</h2>
+        <p style="margin:3px 0 0">按直播间与排班时段自动登记，正式飞书表始终只读。下方支持任意顺序点击模拟双端登录，两端就绪后自动启动登记。</p>
+      </div>
+      <div class="btn-row">
+        <button id="autodemo" class="btn solid" type="button">演示自动登记</button>
+        <button id="manualRecheck" class="btn" type="button" hidden>手动复查</button>
+        <button id="stopAuto" class="btn danger" type="button" hidden>停止自动登记</button>
+      </div>
+    </div>
+
+    <div id="pairMessage" class="notice ok" role="status">请分别模拟登录「01 飞书」和「02 巨量百应」，两端就绪后自动启动按排班登记；也可直接点击「演示自动登记」。</div>
+
+    <div class="steps">
+      <div class="tile">
+        <div class="account"><span class="num">01　飞书</span><span class="state" id="fsState" data-v="IDLE">待登录</span></div>
+        <h3>定位排班与经营表</h3>
+        <p>模拟只读查找家电店工作点、排班班次与岗位（页签 0mnCPA），不默认套用电视总部首页签。</p>
+        <div class="btn-row">
+          <button id="fsLogin" class="btn blue" type="button">模拟登录飞书</button>
+          <a class="quiet" href="https://my.feishu.cn/drive/home/" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="account"><span class="num">02　巨量百应</span><span class="state" id="byState" data-v="IDLE">待登录</span></div>
+        <h3>核对房间与场次</h3>
+        <p>模拟核对家电店直播间（DEMO_R）开播、断播重开与交班累计读数；表头漂移时自动暂停并列出候选列。</p>
+        <div class="btn-row">
+          <button id="byLogin" class="btn blue" type="button">模拟登录巨量百应</button>
+          <a class="quiet" href="https://buyin.jinritemai.com/dashboard/live/control" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="account"><span class="num">03　自动登记</span><span class="state" id="autoState" data-v="WAIT">等待连接</span></div>
+        <h3>按排班时段填表</h3>
+        <p>两端可读后自动启动，按 60 秒轮询口径核对班次（可随时手动复查），浏览器直接导出 Excel / CSV / 待填清单。</p>
+        <div class="btn-row">
+          <button id="jumpLedger" class="btn" type="button">查看登记表</button>
+          <button id="toggleAttend" class="btn" type="button">补充考勤</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pairMeta" class="muted" role="status">模拟状态：尚未启动 · 仅演示双端交互流程，工作台不接收真实密码、验证码或 Cookie。</div>
+
+    <!-- 按排班自动登记明细表（还原 FS06/07） -->
+    <div id="ledgerSection" style="margin-top:18px;padding-top:16px;border-top:1px solid #e4ecf5">
+      <div class="row" style="flex-wrap:wrap">
+        <h3 id="ledgerTitle">按排班自动登记明细表（待载入）</h3>
+        <small id="ledgerAsof" class="muted">截止 2032-05-01 01:30:00 · 排班版本 3 · 2 场直播</small>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>排班数</span><strong id="mTotal">—</strong></div>
+        <div class="metric"><span>已到点登记</span><strong id="mReg">—</strong></div>
+        <div class="metric"><span>待补数据班次</span><strong id="mPend">—</strong></div>
+      </div>
+      <div id="ledgerWrap"><p class="muted">点击上方「演示自动登记」或完成「01 飞书 + 02 巨量百应」模拟登录后，此处立即展示 4 条统一口径班次明细。</p></div>
+      <p id="ledgerSummary" class="muted">时长按分钟展示，导出 CSV 保留精确秒数；“—”代表缺数或不适用，严禁填 0；P0 已核消耗 0.00 保留真实零值。</p>
+
+      <!-- 导表工具栏 -->
+      <div class="btn-row" style="margin-top:12px">
+        <button id="dlXlsx" class="btn blue" type="button" disabled>下载自动登记表 (.xlsx)</button>
+        <button id="dlCsv" class="btn" type="button" disabled>导出 CSV (.csv)</button>
+        <button id="dlPlan" class="btn" type="button" disabled>导出待填清单 (.json)</button>
+        <button id="dlPracticeXlsx" class="btn" type="button">下载独立复制练习表 (.xlsx)</button>
+      </div>
+      <div id="exportNote" class="muted" role="status" style="margin-top:8px">所有导出文件均在当前浏览器本地实时生成，含脱敏模拟数据，不上传网络、不写入飞书。</div>
+    </div>
+
+    <!-- 补充考勤交互面板（还原 FS06/07） -->
+    <div id="attendPanel" class="attend-panel" hidden>
+      <div class="row" style="flex-wrap:wrap">
+        <div>
+          <h3>补充考勤佐证（实交独立记录，不并入按排班汇总）</h3>
+          <p style="margin:2px 0 0">排班自动登记不要求考勤凭证；如需补充实交佐证，仅填写业务凭证编号，请勿输入账号密码或真实姓名。</p>
+        </div>
+        <button id="fillDemoAttend" class="btn warn" type="button">带入模拟交接单</button>
+      </div>
+      <form id="attendForm" novalidate>
+        <div class="form-grid">
+          <label>选择班次
+            <select id="attShift" name="shift">
+              <option value="S0">S0 · P0 主播（21:00–22:00）</option>
+              <option value="S1">S1 · P3 助播（21:00–01:00）</option>
+              <option value="S2">S2 · P1 主播（22:00–00:00）</option>
+              <option value="S3">S3 · P2 主播（00:00–01:00）</option>
+            </select>
+          </label>
+          <label>说明
+            <input type="text" value="实交佐证将单独写入导出表第 2 页「实交佐证不合计」" readonly>
+          </label>
+          <label>实际接班 · 北京时间（精确到秒）
+            <input id="attStart" name="start" type="text" placeholder="2032-04-30 21:00:00" maxlength="19">
+          </label>
+          <label>接班凭证编号（仅英文字母/数字/._:-）
+            <input id="attStartRef" name="start_ref" type="text" placeholder="例如 h:0" maxlength="64">
+          </label>
+          <label>实际离岗 · 北京时间（精确到秒）
+            <input id="attEnd" name="end" type="text" placeholder="2032-04-30 22:00:00" maxlength="19">
+          </label>
+          <label>离岗凭证编号（仅英文字母/数字/._:-）
+            <input id="attEndRef" name="end_ref" type="text" placeholder="例如 h:60" maxlength="64">
+          </label>
+        </div>
+        <label class="check-line">
+          <input id="attConfirm" name="confirmed" type="checkbox">
+          <span>已核对交班记录与人员身份，未把计划排班直接当成实交考勤</span>
+        </label>
+        <div class="btn-row">
+          <button id="attSave" class="btn solid" type="submit">保存补充考勤</button>
+          <button id="attClose" class="btn" type="button">收起面板</button>
+        </div>
+        <div id="attMsg" role="status" style="margin-top:8px;font-size:13.5px"></div>
+      </form>
+      <div id="attList" style="margin-top:10px"></div>
+    </div>
+
+    <!-- 本地私有工作台进阶入口 -->
+    <div class="local-strip">
+      <div>
+        <strong>Windows 本地私有工作台（进阶入口）</strong>
+        <p style="margin:2px 0 0">仅限已解压私有包并在本机启动 <code>SelfLogin.cmd</code>（监听 <code>127.0.0.1:8769</code>）的 Windows 运营电脑使用；手机或未装包电脑无需点击，直接在本页完成测试即可。</p>
+      </div>
+      <a class="btn solid" href="http://127.0.0.1:8769/" target="_blank" rel="noopener noreferrer">打开本机工作台（SelfLogin.cmd）↗</a>
+    </div>
+  </section>
+
+  <!-- 区块 2：找数与复制助手 + 在线复制练习格 + 表头改名 & 公式冲突拦截演练（还原 FS08/09） -->
+  <section id="nine" class="box">
+    <div class="row" style="flex-wrap:wrap">
+      <div>
+        <h2>找数与复制助手 &amp; 在线练习格</h2>
+        <p id="guideDesc" style="margin:3px 0 0">按排班时段与跨场累计差值自动计算。仅可复制已定位且无公式冲突的数值，工作台不会写入飞书。</p>
+      </div>
+      <span class="state" id="guideModeTag" data-v="READY">FS09 · 模拟定位正常</span>
+    </div>
+
+    <!-- 异常拦截演练切换（还原 FS08/FS09） -->
+    <div class="btn-row" style="margin:12px 0 8px">
+      <button id="modeNormal" class="btn active" type="button">正常定位演练（FS09）</button>
+      <button id="modeFormula" class="btn warn" type="button">演练：公式冲突拦截（FS09）</button>
+      <button id="modeRename" class="btn warn" type="button">演练：表头改名暂停取值（FS08）</button>
+    </div>
+    <div id="safetyBanner" class="notice" hidden role="status"></div>
+
+    <!-- 班次选择 -->
+    <div class="pick" role="group" aria-label="选择模拟主播班次">
+      <button type="button" data-demo="P0">P0 · 21:00–22:00</button>
+      <button type="button" data-demo="P1">P1 · 22:00–00:00</button>
+      <button type="button" data-demo="P2">P2 · 00:00–01:00</button>
+    </div>
+
+    <div id="targetHintLine" class="muted" style="margin-bottom:8px">模拟登记表（页签参考：家电经营页 0mnCPA）· 请勿粘贴到正式业务表</div>
+    <div class="quick" id="examples"></div>
+    <div id="clipmsg" role="status"></div>
+
+    <!-- 在线可粘贴练习格（补齐 FS09 缺失） -->
+    <div class="practice-box" id="practiceGridBox">
+      <div class="row" style="flex-wrap:wrap">
+        <div>
+          <h3 id="practiceTitle">在线复制练习格 · 当前班次 P1（对应 F5 / AK5 / AN5）</h3>
+          <p style="margin:2px 0 0">点击上方「复制练习值」后，直接粘贴到下方对应绿色格子即时校验；缺数格请保持空白。<strong>仅练习校验，未写入真实飞书。</strong></p>
+        </div>
+        <button id="clearPractice" class="btn" type="button">清空练习格</button>
+      </div>
+      <div class="practice-grid" id="practiceCells"></div>
+      <div id="practiceSummary" class="muted" role="status" style="margin-top:10px">提示：P1 预期为 F5=323.00、AK5=4、AN5 留空；P0 预期为 F6=17.00、AK6=1、AN6=0.00（真实零值）；P2 预期为 F4=110.00、AK4=7、AN4 留空。</div>
+    </div>
+
+    <!-- 表头候选与查找路径（还原 FS08/09） -->
+    <details id="pathBox" style="margin-top:12px">
+      <summary>查看数据位置与表头候选（百应第 7/8/9 列 &amp; 飞书 0mnCPA 列号指引）</summary>
+      <div style="margin:8px 0">
+        <b>百应页面 · 可见表 1（模拟候选列）</b>
+        <div class="fieldHint">第 7 列　统计截止 · 核对项</div>
+        <div class="fieldHint">第 8 列　成交金额 · 累计候选</div>
+        <div class="fieldHint">第 9 列　增粉 · 累计候选</div>
+        <p class="muted">以上仅为字段提示，相似字段不会自动替换；具体是否可填以班次卡片的单元格位置复核结果为准。</p>
+      </div>
+      <div>
+        <p><b>① 查场次</b>　百应 → 经营 → 直播明细 → 直播间明细。先核对家电店、账号、房间和开关播，再看场次。</p>
+        <p><b>② 找交班读数</b>　罗盘 → 直播明细 → 大屏。找同一场次交班前后的累计成交、累计新增粉丝和统计截止。分钟趋势、粉丝团人数不能替代这两个数。</p>
+        <p><b>③ 核对飞书</b>　家电经营页签 <code>0mnCPA</code>。旧版 <code>AJ</code> 是累计增粉，<code>AK</code> 是分班增粉；<code>AM</code>、<code>AN</code> 对应累计和分班消耗；<code>F</code> 列口径需核实。禁止照搬总部表列号或覆盖公式。</p>
+      </div>
+      <p class="muted">以上路径来自历史资料，需以运营账号实际可见页面为准。候选位置仅供查找，不能证明某一格可填。</p>
+    </details>
+  </section>
+
+  <!-- 区块 3：换班与填表演练结果（18 格校验，统一 17.00 / 323.00 / 110.00 口径） -->
+  <div tabindex="-1" id="result" aria-live="polite" class="result"></div>
+
+  <!-- 区块 4：官方登录入口（补全巨量百应未登录白屏提示） -->
+  <div class="row" id="links">
+    <h2>官方登录入口</h2>
+    <span class="muted">新窗口打开 ↗</span>
+  </div>
+  <div class="cards" id="cards"></div>
+  <noscript>
+    <section class="box">
+      浏览器脚本未启用，在线工作台演练不可用，仍可直接打开官方后台：
+      <p>
+        <a class="quiet" rel="noopener noreferrer" href="https://my.feishu.cn/drive/home/">飞书</a>
+        <a class="quiet" rel="noopener noreferrer" href="https://buyin.jinritemai.com/dashboard/live/control">巨量百应</a>
+        <a class="quiet" rel="noopener noreferrer" href="https://compass.jinritemai.com/">电商罗盘</a>
+        <a class="quiet" rel="noopener noreferrer" href="https://qianchuan.jinritemai.com/">巨量千川</a>
+      </p>
+    </section>
+  </noscript>
+
+  <!-- 区块 5：真实业务联调前提与首次验证规范 -->
+  <section class="box" id="status">
+    <h2>真实业务联调前提与首次验证飞书填表</h2>
+    <p>本页为纯前端脱敏测试工作台，不会连接真实店铺或写入正式业务表。若后续推进真实业务联调，须先补齐以下 3 项硬前提，再在运营电脑用受控私有包验证：</p>
+    <div class="status"><strong>前提 1　飞书官方 CLI / 应用只读授权</strong><p>完成 <code>lark-cli</code> 应用配置与单间排班/经营表只读授权（解除 <code>not_configured</code> 阻塞）。登录普通网页不能替代只读接口权限。</p></div>
+    <div class="status"><strong>前提 2　明确百应 / 罗盘数据导入方式</strong><p>确认采用授权导出标准化批次上传，或受控端已核准房号与表头读取；正式接入前必须核准账号、直播间号与秒级统计时点。</p></div>
+    <div class="status"><strong>前提 3　正式表只读，独立空白测试表回读核验</strong><p>正式飞书表始终只读。首次试写仅允许在独立新建空白测试表执行：填一次、读两次，确认缺失项保持空白且重跑新增 0 格，看到 <code>VERIFIED</code> 才算通过。</p></div>
+    <div class="tip">安全红线：不要把账号密码、验证码、Cookie、真实员工姓名、真实门店经营数据或私有表格链接发到公开页面。此页面无任何网络上传接口。</div>
+  </section>
+
+  <!-- 区块 6：交班核对清单 -->
+  <section class="box">
+    <h2>交班时核对三件事</h2>
+    <p>① 看排班版本，核对房间、主播、助播和跨日班次。场控按助播核对，仅计工时，不重复分配销售额。</p>
+    <p>② 记下实际交接时刻和对应场号。断播重开另起一场分段计算再合计（如 P1 跨两场停播 10 分，班内在播 110 分）；同一场跨日不断开。</p>
+    <p>③ 核对每次交班的累计值。明确记录的 0.00 必须保留，缺数据留空不填 0，含公式单元格禁止覆盖。</p>
+  </section>
+
+  <footer>北京时间　·　脱敏模拟工作台　·　未写入飞书　·　未开启定时任务　·　试点 FS11</footer>
+</main>
+
+<script type="application/json" id="init">{
+  "edition": "FS11",
+  "online_workbench": true,
+  "live_backend": false,
+  "configured": false,
+  "sample": {
+    "schema_version": 2,
+    "mode": "synthetic",
+    "basis": "approved_roster",
+    "cutoff": "2032-05-01T01:30:00+08:00",
+    "revision": 3,
+    "sessions": 2,
+    "room": "DEMO_R",
+    "shop": "DEMO_S",
+    "live": false,
+    "write_allowed": false,
+    "summary": {
+      "shift_count": 4,
+      "host_count": 3,
+      "assistant_count": 1,
+      "review_count": 2,
+      "planned_seconds": 28800,
+      "actual_seconds": 28800,
+      "host_actual_seconds": 14400,
+      "on_air_seconds": 13800,
+      "gmv": "450.00",
+      "followers": 12,
+      "spend": null
+    },
+    "shifts": [
+      {
+        "ordinal": 1,
+        "shift": "S0",
+        "row_key": "DEMO_S|DEMO_R|2032-04-30|S0",
+        "business_date": "2032-04-30",
+        "person_key": "P0",
+        "role": "主播",
+        "planned_start": "2032-04-30T21:00:00+08:00",
+        "planned_end": "2032-04-30T22:00:00+08:00",
+        "planned_seconds": 3600,
+        "actual_seconds": 3600,
+        "on_air_seconds": 3600,
+        "gmv": "17.00",
+        "followers": 1,
+        "spend": "0.00",
+        "review": [],
+        "status": "已登记",
+        "cells": {"gmv": "F6", "followers": "AK6", "spend": "AN6"},
+        "steps": {
+          "gmv": [{"start": "04-30 21:00:00", "end": "04-30 22:00:00", "before": "0.00", "after": "17.00"}],
+          "followers": [{"start": "04-30 21:00:00", "end": "04-30 22:00:00", "before": "0", "after": "1"}],
+          "spend": [{"start": "04-30 21:00:00", "end": "04-30 22:00:00", "before": "0.00", "after": "0.00"}]
+        }
+      },
+      {
+        "ordinal": 2,
+        "shift": "S1",
+        "row_key": "DEMO_S|DEMO_R|2032-04-30|S1",
+        "business_date": "2032-04-30",
+        "person_key": "P3",
+        "role": "助播",
+        "planned_start": "2032-04-30T21:00:00+08:00",
+        "planned_end": "2032-05-01T01:00:00+08:00",
+        "planned_seconds": 14400,
+        "actual_seconds": 14400,
+        "on_air_seconds": null,
+        "gmv": null,
+        "followers": null,
+        "spend": null,
+        "review": [],
+        "status": "已登记工时",
+        "cells": {},
+        "steps": {}
+      },
+      {
+        "ordinal": 3,
+        "shift": "S2",
+        "row_key": "DEMO_S|DEMO_R|2032-04-30|S2",
+        "business_date": "2032-04-30",
+        "person_key": "P1",
+        "role": "主播",
+        "planned_start": "2032-04-30T22:00:00+08:00",
+        "planned_end": "2032-05-01T00:00:00+08:00",
+        "planned_seconds": 7200,
+        "actual_seconds": 7200,
+        "on_air_seconds": 6600,
+        "gmv": "323.00",
+        "followers": 4,
+        "spend": null,
+        "review": ["SPEND_REVIEW"],
+        "status": "已登记 · 待补指标",
+        "cells": {"gmv": "F5", "followers": "AK5", "spend": null},
+        "steps": {
+          "gmv": [
+            {"start": "04-30 22:00:00", "end": "04-30 22:40:00", "before": "17.00", "after": "125.00"},
+            {"start": "04-30 22:50:00", "end": "05-01 00:00:00", "before": "0.00", "after": "215.00"}
+          ],
+          "followers": [
+            {"start": "04-30 22:00:00", "end": "04-30 22:40:00", "before": "1", "after": "3"},
+            {"start": "04-30 22:50:00", "end": "05-01 00:00:00", "before": "0", "after": "2"}
+          ],
+          "spend": [
+            {"start": "04-30 22:00:00", "end": "04-30 22:40:00", "before": "0.00", "after": "3.00"},
+            {"start": "04-30 22:50:00", "end": "05-01 00:00:00", "before": "0.00", "after": null}
+          ]
+        }
+      },
+      {
+        "ordinal": 4,
+        "shift": "S3",
+        "row_key": "DEMO_S|DEMO_R|2032-04-30|S3",
+        "business_date": "2032-04-30",
+        "person_key": "P2",
+        "role": "主播",
+        "planned_start": "2032-05-01T00:00:00+08:00",
+        "planned_end": "2032-05-01T01:00:00+08:00",
+        "planned_seconds": 3600,
+        "actual_seconds": 3600,
+        "on_air_seconds": 3600,
+        "gmv": "110.00",
+        "followers": 7,
+        "spend": null,
+        "review": ["SPEND_REVIEW"],
+        "status": "已登记 · 待补指标",
+        "cells": {"gmv": "F4", "followers": "AK4", "spend": null},
+        "steps": {
+          "gmv": [{"start": "05-01 00:00:00", "end": "05-01 01:00:00", "before": "215.00", "after": "325.00"}],
+          "followers": [{"start": "05-01 00:00:00", "end": "05-01 01:00:00", "before": "2", "after": "9"}],
+          "spend": [{"start": "05-01 00:00:00", "end": "05-01 01:00:00", "before": null, "after": "10.00"}]
+        }
+      }
+    ],
+    "workflow": {"revisions": 3, "sessions": 2, "read": false, "changes_pending": 2, "mock_cells": 18, "mock_repeat": 0}
+  }
+}</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const init=JSON.parse($('init').textContent);
+const sample=init.sample;
+const esc=x=>String(x??'—').replace(/[&<>"']/g,k=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&#39;','"':'&quot;'}[k]));
+const xmlEsc=x=>String(x??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"']/g,k=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[k]));
+const fmtMin=x=>x==null?'—':Math.floor(x/60)+' 分'+(x%60?x%60+' 秒':'');
+const fmtRange=(a,b)=>a.slice(5,16).replace('T',' ')+' 至 '+(a.slice(0,10)===b.slice(0,10)?b.slice(11,16):b.slice(5,16).replace('T',' '));
+const nowHMS=()=>new Date().toTimeString().slice(0,8);
+const node=(tag,text='',cls='')=>{const e=document.createElement(tag);if(text!=='')e.textContent=text;if(cls)e.className=cls;return e};
+
+/* ===== 1. 官方登录入口（补全巨量百应未登录白屏提示） ===== */
+const officialLinks=[
+  ['飞','飞书','排班与交接','#1479d5','https://my.feishu.cn/drive/home/','进入云文档，打开已授权的排班表。','核对店铺工作点、业务日、主播和场控列。确认是家电店，别套用电视机店的排班。',''],
+  ['百','巨量百应','开播与下播','#18283c','https://buyin.jinritemai.com/dashboard/live/control','经营 → 直播明细 → 直播间明细','先核账号和房间。取场号、开关播时间、成交和增粉。重开时保留新场号。','未登录状态下直接访问该控制页可能呈现空白页，请先在官方窗口完成账号登录后再进入明细页。'],
+  ['罗','电商罗盘','经营明细','#315ddb','https://compass.jinritemai.com/','直播 → 直播明细 → 详情或大屏','在播看大屏，完场看详情。区分累计值和分钟趋势，记录统计截至时刻。',''],
+  ['千','巨量千川','投放消耗 · 选用','#087a72','https://qianchuan.jinritemai.com/','核对投放账户与直播间的对应关系。','核对实际消耗的范围和统计时刻。没有投放权限时保持空白，不按零处理。','']
+];
+$('cards').innerHTML=officialLinks.map(([m,t,s,c,u,path,more,warn])=>
+  '<article class="source"><div class="row"><div class="title"><div class="mark" style="--tone:'+c+'">'+m+'</div><div><h3>'+t+'</h3><div class="sub">'+s+'</div></div></div>'+
+  '<a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="打开'+t+'官方页面">打开后台<span style="margin-left:6px">↗</span></a></div>'+
+  '<p>'+path+'</p>'+(warn?'<div class="blank-warn">提示：'+warn+'</div>':'')+
+  '<details><summary>核对字段</summary><p>'+more+'</p><small>'+new URL(u).hostname+'</small></details></article>'
+).join('');
+
+/* ===== 2. 18 格换班与填表演练引擎（统一 17.00 / 323.00 / 110.00 口径） ===== */
+const reviewLabels={
+  BLOCKED:'冲突或证据缺失',HANDOVER_REVIEW:'实交待核',PLAN_REVIEW:'计划待核',AIR_REVIEW:'在播待核',
+  GMV_REVIEW:'成交待核',SPEND_REVIEW:'消耗待核',FOLLOWERS_REVIEW:'增粉待核',EVIDENCE_REVIEW:'证据待核',ASSISTANT_CREDIT:'助播分账异常'
+};
+const fields=['planned_seconds','actual_seconds','on_air_seconds','gmv','followers','spend'];
+const cells=new Map();
+let receipt=null;
+
+function applyBatch(rows,target){
+  const expected=new Map(),slots=new Set();
+  let missing=0;
+  for(const r of rows){
+    if(!Number.isSafeInteger(r.ordinal)||slots.has(r.ordinal)||!['主播','助播'].includes(r.role))throw Error('重复班次或角色错误');
+    slots.add(r.ordinal);
+    if(r.role==='助播'&&fields.slice(2).some(k=>r[k]!=null))throw Error('助播分账异常');
+    for(const k of fields.slice(0,r.role==='助播'?2:6)){
+      const pos=r.ordinal+'-'+k,value=r[k];
+      if(value==null){missing++;continue}
+      if(!(typeof value==='number'&&Number.isFinite(value)&&value>=0)&&!(typeof value==='string'&&/^\d+(\.\d{1,2})?$/.test(value)))throw Error('演练值无效');
+      expected.set(pos,value);
+    }
+  }
+  for(const [k,v] of target)if(!expected.has(k)||expected.get(k)!==v)throw Error('已有数据冲突');
+  const before=target.size;
+  for(const [k,v] of expected)if(!target.has(k))target.set(k,v);
+  if(target.size!==expected.size||![...expected].every(([k,v])=>v===target.get(k)))throw Error('核对失败');
+  return {written:target.size-before,missing,total:target.size};
+}
+
+function showRehearsal(info){
+  const s=sample.summary;
+  const status=info.written?'首轮模拟填入 '+info.written+' 格':'再次核对，新增 0 格';
+  $('result').innerHTML=
+    '<section class="box"><div class="row"><h2>换班与填表演练（统一按排班口径）</h2><span class="tag">模拟数据</span></div>'+
+    '<div class="outcome" id="receipt">'+status+'，留空 '+info.missing+' 格，重跑新增 '+info.repeat+' 格。</div>'+
+    '<p>当前页面共保留 '+info.total+' 格模拟值，与上方「找数与复制助手」「按排班自动登记表」100% 同源一致。刷新页面会清空演练，未写入飞书。</p>'+
+    '<div class="tiles"><div>主播班次<b>'+esc(s.host_count)+'</b></div><div>助播班次<b>'+esc(s.assistant_count)+'</b></div><div>待复核<b>'+esc(s.review_count)+'</b></div></div>'+
+    '<p>本批主播合计　成交 ¥'+esc(s.gmv)+'　增粉 '+esc(s.followers)+' 人　消耗 '+esc(s.spend)+'</p>'+
+    sample.shifts.map(r=>
+      '<div class="status"><div class="row"><strong>第 '+esc(r.ordinal)+' 条 · '+esc(r.person_key)+'（'+esc(r.role)+'）</strong><span>'+esc(r.review.map(x=>reviewLabels[x]).join('、')||'已核')+'</span></div>'+
+      '<div class="list"><span>排班<b>'+esc(fmtMin(r.planned_seconds))+'</b></span><span>时段<b>'+esc(fmtRange(r.planned_start,r.planned_end))+'</b></span><span>班内在播<b>'+esc(r.role==='助播'?'不适用':fmtMin(r.on_air_seconds))+'</b></span></div>'+
+      '<div class="measure">'+(r.role==='助播'?'仅计工时，不分配经营成绩。':'成交 ¥'+esc(r.gmv)+'　增粉 '+esc(r.followers)+' 人　消耗 '+(r.spend==null?'—（缺数留空）':'¥'+esc(r.spend)+'（真实零值保留）'))+'</div></div>'
+    ).join('')+
+    '<div class="tip">“—” 表示缺少证据，严禁填 0；明确记录的 0.00 必须保留。缺消耗时不计算整批消耗。</div>'+
+    '<details><summary>本批哪些班次需要复核？</summary>'+
+    (sample.shifts.filter(r=>r.review.length).map(r=>'<div class="status row"><strong>第 '+esc(r.ordinal)+' 条（'+esc(r.person_key)+'）</strong><span>'+esc(r.review.map(x=>reviewLabels[x]).join('、'))+'</span></div>').join('')||'无异常')+
+    '<p>程序按规则核对，未调用模型。</p></details>'+
+    '<div class="toolbar"><button id="again" class="run" type="button">重跑核对</button><button id="reset" type="button">重置演练</button><button id="close" type="button">收起结果</button></div></section>';
+  $('again').onclick=rehearse;
+  $('close').onclick=()=>{$('result').innerHTML='';$('demo').focus()};
+  $('reset').onclick=()=>{cells.clear();receipt=null;$('demo').textContent='演练自动填表（18 格校验）';$('close').click()};
+}
+
+function rehearse(){
+  try{
+    if(sample.mode!=='synthetic'||sample.live!==false||sample.write_allowed!==false)throw Error('MODE');
+    const a=applyBatch(sample.shifts,cells);
+    const b=applyBatch(sample.shifts,cells);
+    if(b.written!==0||b.total!==a.total)throw Error('REPEAT');
+    receipt={...a,repeat:b.written};
+    showRehearsal(receipt);
+    $('demo').textContent='重跑核对（18 格校验）';
+  }catch{
+    $('result').innerHTML='<div class="box notice err">核对未通过，已停止演练。未写入飞书。</div>';
+  }
+  $('result').focus({preventScroll:true});
+  $('result').scrollIntoView({block:'start'});
+}
+$('demo').onclick=rehearse;
+
+/* ===== 3. 双端模拟登录、按排班登记表与补充考勤（还原 FS06/07） ===== */
+const pairState={feishu:'IDLE',buyin:'IDLE',stage:'WAIT',checks:0,lastCheck:'',loaded:false};
+const attendRecords=[];
+const pairText={IDLE:'待登录',READY:'已核对',WAIT:'等待连接',RUNNING:'运行中',STOPPED:'已停止',HELD:'已暂停'};
+
+function updatePairUI(bannerMsg,bannerType='ok'){
+  const map=[['fsState',pairState.feishu],['byState',pairState.buyin],['autoState',pairState.stage]];
+  for(const [id,val] of map){
+    $(id).textContent=pairText[val]||val;
+    $(id).dataset.v=val==='RUNNING'?'READY':val==='HELD'?'ERROR':val;
+  }
+  const active=pairState.stage==='RUNNING';
+  $('fsLogin').disabled=pairState.feishu==='READY';
+  $('fsLogin').textContent=pairState.feishu==='READY'?'飞书已模拟连接':'模拟登录飞书';
+  $('byLogin').disabled=pairState.buyin==='READY';
+  $('byLogin').textContent=pairState.buyin==='READY'?'百应已模拟连接':'模拟登录巨量百应';
+  $('stopAuto').hidden=!(pairState.feishu==='READY'||pairState.buyin==='READY'||active);
+  $('manualRecheck').hidden=!active;
+  $('dlXlsx').disabled=$('dlCsv').disabled=$('dlPlan').disabled=!pairState.loaded;
+  if(bannerMsg){
+    $('pairMessage').className='notice '+(bannerType==='ok'?'ok':bannerType==='err'?'err':'');
+    $('pairMessage').textContent=bannerMsg;
+  }
+  $('pairMeta').textContent=active
+    ?'最近检查 '+pairState.lastCheck+'（第 '+pairState.checks+' 轮）· 最近统计时点 2032-05-01 01:30:00 · 模拟 60 秒轮询已就绪（可随时点击手动复查）。'
+    :pairState.stage==='STOPPED'
+      ?'自动登记已停止，可重新点击「模拟登录飞书 / 巨量百应」或「演示自动登记」恢复。'
+      :'两端可读后自动启动按排班登记。登录仅在官方界面完成，本页不接收密码、验证码或 Cookie。';
+}
+
+function renderLedger(){
+  if(!pairState.loaded){
+    $('ledgerTitle').textContent='按排班自动登记明细表（待载入）';
+    $('mTotal').textContent='—';$('mReg').textContent='—';$('mPend').textContent='—';
+    $('ledgerWrap').innerHTML='<p class="muted">点击上方「演示自动登记」或完成双端模拟登录后载入 4 条统一口径班次明细。</p>';
+    return;
+  }
+  $('ledgerTitle').textContent='按排班自动登记明细表 · 合成模拟（2 场直播）';
+  $('mTotal').textContent=String(sample.shifts.length);
+  $('mReg').textContent=String(sample.shifts.length);
+  $('mPend').textContent=String(sample.shifts.filter(r=>r.review.length).length);
+  const cols=['人员 / 岗位','直播间','排班时段','排班 / 在播 (分)','成交额','增粉','消耗','登记状态'];
+  const tbl=document.createElement('table');tbl.className='grid';
+  const thead=tbl.createTHead().insertRow();
+  for(const c of cols)thead.append(node('th',c));
+  const tbody=tbl.createTBody();
+  for(const r of sample.shifts){
+    const tr=tbody.insertRow();
+    const minVal=v=>v==null?'—':String(Math.round(v/6)/10);
+    const pillCls=r.role==='助播'?'pill aux':r.review.length?'pill wait':'pill';
+    const cellsData=[
+      r.person_key+' · '+r.role,
+      sample.room,
+      fmtRange(r.planned_start,r.planned_end),
+      minVal(r.planned_seconds)+' / '+minVal(r.on_air_seconds),
+      r.gmv==null?'—':'¥'+r.gmv,
+      r.followers==null?'—':String(r.followers),
+      r.spend==null?'—':'¥'+r.spend,
+      r.status
+    ];
+    cellsData.forEach((val,idx)=>{
+      const td=tr.insertCell();
+      td.dataset.label=cols[idx];
+      if(idx===7)td.append(node('span',val,pillCls));
+      else td.textContent=val;
+    });
+  }
+  $('ledgerWrap').replaceChildren(tbl);
+  $('ledgerSummary').textContent='主播 3 班 · 助播 1 班 · 成交合计 ¥450.00 · 增粉合计 12 人 · 消耗 —（P0 保留 0.00，P1/P2 缺数留空不汇总）· 实交补充 '+attendRecords.length+' 条（独立列示，不并入合计）。';
+}
+
+function activateAuto(triggerLabel){
+  pairState.stage='RUNNING';
+  pairState.loaded=true;
+  pairState.checks+=1;
+  pairState.lastCheck=nowHMS();
+  renderLedger();
+  updatePairUI(triggerLabel+'：按排班已自动登记 4 班（主播 3 班 / 助播 1 班，2 班缺消耗留空），已开放 Excel / CSV / 待填清单下载。未写入飞书。','ok');
+}
+
+$('fsLogin').onclick=()=>{
+  pairState.feishu='READY';
+  if(pairState.buyin==='READY')activateAuto('双端模拟均已核对，自动登记已启动');
+  else updatePairUI('01 飞书已模拟连接（已定位家电店 0mnCPA 只读结构）。请继续点击「模拟登录巨量百应」。','ok');
+};
+$('byLogin').onclick=()=>{
+  pairState.buyin='READY';
+  if(pairState.feishu==='READY')activateAuto('双端模拟均已核对，自动登记已启动');
+  else updatePairUI('02 巨量百应已模拟连接（已定位房间 DEMO_R 及 2 场直播）。请继续点击「模拟登录飞书」。','ok');
+};
+function runAutoDemo(){
+  pairState.feishu='READY';
+  pairState.buyin='READY';
+  activateAuto('演示自动登记已启动');
+  $('ledgerSection').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('autodemo').onclick=runAutoDemo;
+$('quickAutoDemo').onclick=runAutoDemo;
+$('manualRecheck').onclick=()=>{
+  pairState.checks+=1;
+  pairState.lastCheck=nowHMS();
+  renderLedger();
+  updatePairUI('第 '+pairState.checks+' 轮手动复查完成：4 条班次数据无变化，幂等新增 0 格，P0 消耗 0.00 保持，P1/P2 消耗保持空白。未写入飞书。','ok');
+};
+$('stopAuto').onclick=()=>{
+  pairState.feishu='IDLE';pairState.buyin='IDLE';pairState.stage='STOPPED';pairState.loaded=false;
+  renderLedger();
+  updatePairUI('已停止模拟自动登记。如需继续测试，请重新登录双端或点击「演示自动登记」。','warn');
+};
+$('jumpLedger').onclick=()=>{$('ledgerSection').scrollIntoView({behavior:'smooth',block:'start'})};
+$('toggleAttend').onclick=()=>{
+  const panel=$('attendPanel');
+  panel.hidden=!panel.hidden;
+  if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('attClose').onclick=()=>{$('attendPanel').hidden=true};
+$('fillDemoAttend').onclick=()=>{
+  $('attShift').value='S0';
+  $('attStart').value='2032-04-30 21:00:00';
+  $('attEnd').value='2032-04-30 22:00:00';
+  $('attStartRef').value='h:0';
+  $('attEndRef').value='h:60';
+  $('attConfirm').checked=true;
+  $('attMsg').textContent='已带入虚构模拟交接单（S0 · P0），可直接点击「保存补充考勤」。';
+  $('attMsg').style.color='var(--ok)';
+};
+function renderAttendList(){
+  const box=$('attList');box.replaceChildren();
+  if(!attendRecords.length)return;
+  box.append(node('strong','已保存实交佐证（共 '+attendRecords.length+' 条，独立记录不与按排班汇总合计）：'));
+  for(const rec of attendRecords){
+    const div=node('div',rec.shift+' · '+rec.person_key+'（'+rec.role+'）｜ 实交 '+rec.start+' 至 '+rec.end+'（'+rec.minutes+' 分）｜ 凭证 '+rec.start_ref+' / '+rec.end_ref,'fieldHint');
+    box.append(div);
+  }
+}
+$('attendForm').onsubmit=e=>{
+  e.preventDefault();
+  const sid=$('attShift').value,start=$('attStart').value.trim(),end=$('attEnd').value.trim();
+  const sref=$('attStartRef').value.trim(),eref=$('attEndRef').value.trim(),ok=$('attConfirm').checked;
+  const setErr=msg=>{$('attMsg').textContent=msg;$('attMsg').style.color='var(--err)'};
+  const tsRe=/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
+  const refRe=/^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;
+  if(!tsRe.test(start)||!tsRe.test(end))return setErr('时间格式错误：请精确到秒，例如 2032-04-30 21:00:00。[NEED_SECONDS]');
+  if(!refRe.test(sref)||!refRe.test(eref))return setErr('凭证编号仅允许以字母或数字开头，包含英文、数字及 . _ : -。[BAD_HANDOVER_REF]');
+  const t1=Date.parse(start.replace(' ','T')+'+08:00'),t2=Date.parse(end.replace(' ','T')+'+08:00'),cut=Date.parse(sample.cutoff);
+  if(!(t1<t2&&t2<=cut))return setErr('请核对实交时间顺序（接班须早于离岗）且不得晚于截止时间 2032-05-01 01:30:00。[TIME_OR_CUTOFF]');
+  if(!ok)return setErr('请先勾选确认「已核对交班记录与身份，未把计划当实交」。');
+  if(attendRecords.some(x=>x.shift===sid))return setErr('班次 '+sid+' 已存在实交佐证记录，禁止覆盖。[HANDOVER_CONFLICT]');
+  const sh=sample.shifts.find(x=>x.shift===sid);
+  attendRecords.push({shift:sid,person_key:sh.person_key,role:sh.role,start,end,start_ref:sref,end_ref:eref,minutes:Math.round((t2-t1)/6000)/10});
+  $('attMsg').textContent='已保存 '+sid+' 补充考勤佐证（仅保存在当前页面内存及导出 Excel 第 2 页，未写入飞书）。';
+  $('attMsg').style.color='var(--ok)';
+  renderAttendList();
+  renderLedger();
+};
+
+/* ===== 4. 浏览器纯前端真实文件生成（OOXML .xlsx / UTF-8 BOM .csv / .json） ===== */
+const crcTable=(()=>{
+  const t=new Uint32Array(256);
+  for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0}
+  return t;
+})();
+function crc32(bytes){
+  let c=0xffffffff;
+  for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&0xff]^(c>>>8);
+  return (c^0xffffffff)>>>0;
+}
+function buildZip(entries){
+  const enc=new TextEncoder();
+  const locals=[],centrals=[];
+  let offset=0;
+  for(const [name,content] of entries){
+    const nameB=enc.encode(name);
+    const dataB=typeof content==='string'?enc.encode(content):content;
+    const crc=crc32(dataB);
+    const local=new Uint8Array(30+nameB.length+dataB.length);
+    const lv=new DataView(local.buffer);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);
+    lv.setUint16(10,0,true);lv.setUint16(12,0x5821,true);lv.setUint32(14,crc,true);
+    lv.setUint32(18,dataB.length,true);lv.setUint32(22,dataB.length,true);
+    lv.setUint16(26,nameB.length,true);lv.setUint16(28,0,true);
+    local.set(nameB,30);local.set(dataB,30+nameB.length);
+    locals.push(local);
+    const cent=new Uint8Array(46+nameB.length);
+    const cv=new DataView(cent.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);
+    cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0x5821,true);cv.setUint32(16,crc,true);
+    cv.setUint32(20,dataB.length,true);cv.setUint32(24,dataB.length,true);
+    cv.setUint16(28,nameB.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+    cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+    cent.set(nameB,46);
+    centrals.push(cent);
+    offset+=local.length;
+  }
+  const cSize=centrals.reduce((a,b)=>a+b.length,0);
+  const eocd=new Uint8Array(22);
+  const ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+  ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
+  ev.setUint32(12,cSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+  return new Blob([...locals,...centrals,eocd],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function colLetter(n){let s='';while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+function buildStylesXml(){
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<styleSheet xmlns="'+NS+'">'+
+    '<fonts count="5"><font><sz val="11"/><color rgb="FF162C45"/><name val="Microsoft YaHei"/></font>'+
+    '<font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font>'+
+    '<font><sz val="10"/><color rgb="FF27536B"/><name val="Microsoft YaHei"/></font>'+
+    '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font>'+
+    '<font><b/><sz val="11"/><color rgb="FF056956"/><name val="Microsoft YaHei"/></font></fonts>'+
+    '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF122F50"/><bgColor indexed="64"/></patternFill></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE9F1F5"/><bgColor indexed="64"/></patternFill></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF0F635E"/><bgColor indexed="64"/></patternFill></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFDCF4EA"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+    '<borders count="1"><border/></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="6">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="0" fontId="3" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="0" fontId="4" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '</cellXfs></styleSheet>';
+}
+function makeSheetXml(widths,rows,numCols={},moneyCols={}){
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const end=colLetter(widths.length);
+  const cols=widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('');
+  let body='';
+  rows.forEach((row,ri)=>{
+    const r=ri+1;
+    body+='<row r="'+r+'">';
+    row.forEach((v,ci)=>{
+      if(v===null||v===undefined)return;
+      const addr=colLetter(ci+1)+r;
+      if(r>=4&&numCols[ci]){
+        const s=moneyCols[ci]?' s="4"':'';
+        body+='<c r="'+addr+'" t="n"'+s+'><v>'+Number(v)+'</v></c>';
+      }else{
+        const s=r<=3?' s="'+r+'"':'';
+        body+='<c r="'+addr+'" t="inlineStr"'+s+'><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+      }
+    });
+    body+='</row>';
+  });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<worksheet xmlns="'+NS+'"><cols>'+cols+'</cols><sheetData>'+body+'</sheetData>'+
+    '<mergeCells count="2"><mergeCell ref="A1:'+end+'1"/><mergeCell ref="A2:'+end+'2"/></mergeCells></worksheet>';
+}
+function packWorkbook(sheets){
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const PKG='http://schemas.openxmlformats.org/package/2006/relationships';
+  const entries=[
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+PKG+'"><Relationship Id="rId1" Type="'+REL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/styles.xml',buildStylesXml()]
+  ];
+  let shList='',shRels='',ov='';
+  sheets.forEach(([title,xml],i)=>{
+    const idx=i+1,path='worksheets/sheet'+idx+'.xml';
+    shList+='<sheet name="'+xmlEsc(title)+'" sheetId="'+idx+'" r:id="rId'+idx+'"/>';
+    shRels+='<Relationship Id="rId'+idx+'" Type="'+REL+'/worksheet" Target="'+path+'"/>';
+    ov+='<Override PartName="/xl/'+path+'" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    entries.push(['xl/'+path,xml]);
+  });
+  entries.push(['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+NS+'" xmlns:r="'+REL+'"><sheets>'+shList+'</sheets></workbook>']);
+  entries.push(['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+PKG+'">'+shRels+'<Relationship Id="s" Type="'+REL+'/styles" Target="styles.xml"/></Relationships>']);
+  entries.push(['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+ov+'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>']);
+  return buildZip(entries);
+}
+function buildAutoXlsx(){
+  const hh=s=>s?s.slice(0,19).replace('T',' '):null;
+  const min=s=>s==null?null:Math.round((s/60)*10000)/10000;
+  const s1=[
+    ['模拟数据 · 按排班自动登记（FS11 统一口径）'],
+    ['截止 '+sample.cutoff+'　以工作点和排班时间归属，非考勤。空白不代表零，0.00 为真实零值，未写入飞书。'],
+    ['业务日','房间代号','班次','人员代号','岗位','排班开始','排班结束','排班分钟','班内在播分钟','成交元','增粉','消耗元','登记状态']
+  ];
+  for(const r of sample.shifts){
+    s1.push([r.business_date,sample.room,r.shift,r.person_key,r.role,hh(r.planned_start),hh(r.planned_end),min(r.planned_seconds),min(r.on_air_seconds),r.gmv,r.followers,r.spend,r.status]);
+  }
+  const s2=[
+    ['模拟数据 · 实交佐证（独立核对，不与排班合计）'],
+    ['截止 '+sample.cutoff+'　排班版本 '+sample.revision+'　空白表示缺证或不适用。场控归助播。'],
+    ['业务日','班次','人员代号','岗位','计划开始','计划结束','计划分钟','实际接班','实际离岗','实交分钟','凭证编号','状态']
+  ];
+  for(const r of sample.shifts){
+    const rec=attendRecords.find(x=>x.shift===r.shift);
+    s2.push([r.business_date,r.shift,r.person_key,r.role,hh(r.planned_start),hh(r.planned_end),min(r.planned_seconds),rec?rec.start:null,rec?rec.end:null,rec?rec.minutes:null,rec?rec.start_ref+' / '+rec.end_ref:null,rec?'已补充实交佐证':'缺交班依据']);
+  }
+  return packWorkbook([
+    ['按排班登记',makeSheetXml([14,14,10,12,10,22,22,12,14,14,10,14,22],s1,{7:1,8:1,9:1,10:1,11:1},{9:1,11:1})],
+    ['实交佐证不合计',makeSheetXml([14,10,12,10,22,22,12,22,22,12,20,18],s2,{6:1,9:1},{})]
+  ]);
+}
+function buildPracticeXlsx(){
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const rows=[
+    [1,[['A','FS11 / 主播班次登记练习 · 纯模拟数据，请勿粘贴到业务表',1]]],
+    [2,[['A','业务日',3],['B','主播',3],['C','开始时间',3],['D','结束时间',3],['E','助播',3],['F','本班成交金额（元）',3],['AK','本班增粉',3],['AN','本班消耗',3]]],
+    [3,[['A','模拟班次',2],['B','模拟班次',2],['C','模拟班次',2],['D','模拟班次',2],['E','模拟班次',2],['F','练习输入',5],['AK','练习输入',5],['AN','练习输入',5]]],
+    [4,[['A','2032-04-30',0],['B','P2',0],['C','00:00',0],['D','01:00',0],['F','',5],['AK','',5],['AN','',5]]],
+    [5,[['A','2032-04-30',0],['B','P1',0],['C','22:00',0],['D','00:00',0],['F','',5],['AK','',5],['AN','',5]]],
+    [6,[['A','2032-04-30',0],['B','P0',0],['C','21:00',0],['D','22:00',0],['F','',5],['AK','',5],['AN','',5]]],
+    [8,[['A','练习步骤：在网页「找数与复制助手」选 P1，复制 323.00 和 4，分别粘贴到绿色格 F5 与 AK5。AN5 缺数留空。',0]]],
+    [9,[['A','核对答案：P1(F5=323.00, AK5=4, AN5 留空)；P0(F6=17.00, AK6=1, AN6=0.00)；P2(F4=110.00, AK4=7, AN4 留空)。',0]]]
+  ];
+  let body='';
+  for(const [r,cellsSpec] of rows){
+    body+='<row r="'+r+'">';
+    for(const [col,val,st] of cellsSpec){
+      if(val==='')body+='<c r="'+col+r+'" s="'+st+'"/>';
+      else body+='<c r="'+col+r+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+xmlEsc(val)+'</t></is></c>';
+    }
+    body+='</row>';
+  }
+  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="'+NS+'"><cols><col min="1" max="5" width="14" customWidth="1"/><col min="6" max="6" width="20" customWidth="1"/><col min="7" max="36" width="2" hidden="1" customWidth="1"/><col min="37" max="37" width="14" customWidth="1"/><col min="38" max="39" width="2" hidden="1" customWidth="1"/><col min="40" max="40" width="14" customWidth="1"/></cols><sheetData>'+body+'</sheetData></worksheet>';
+  return packWorkbook([['模拟登记表',xml]]);
+}
+function buildScheduledCsv(){
+  const header=['口径','业务日','房间代号','班次','人员代号','岗位','排班开始','排班结束','排班秒','排班内在播秒','成交元','增粉','消耗元','登记状态'];
+  const csvEsc=v=>{if(v==null)return '';const s=String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const lines=[header.map(csvEsc).join(',')];
+  for(const r of sample.shifts){
+    lines.push(['演示按排班',r.business_date,sample.room,r.shift,r.person_key,r.role,r.planned_start,r.planned_end,r.planned_seconds,r.on_air_seconds,r.gmv,r.followers,r.spend,r.status].map(csvEsc).join(','));
+  }
+  return new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+}
+function buildPendingPlanJson(){
+  const plan={
+    edition:'FS11',
+    mode:'synthetic',
+    basis:'approved_roster',
+    write_allowed:false,
+    target:null,
+    cutoff:sample.cutoff,
+    revision:sample.revision,
+    rows:sample.shifts.map(r=>{
+      const vals={shop:sample.shop,room:sample.room,business_date:r.business_date,shift:r.shift,person_key:r.person_key,role:r.role,planned_start:r.planned_start,planned_end:r.planned_end,planned_seconds:r.planned_seconds,plan_air_seconds:r.on_air_seconds,gmv:r.gmv,followers:r.followers,spend:r.spend};
+      return {
+        row_key:r.row_key,
+        status:r.status,
+        missing_fields:r.role==='主播'?['gmv','followers','spend'].filter(k=>r[k]==null):[],
+        fields:Object.entries(vals).filter(([,v])=>v!=null).map(([field,value])=>({field,value,require_empty:true,formula_allowed:false}))
+      };
+    })
+  };
+  return new Blob([JSON.stringify(plan,null,2)+'\n'],{type:'application/json;charset=utf-8'});
+}
+function triggerDownload(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  $('exportNote').textContent='已生成并触发下载：'+filename+'（'+blob.size+' 字节，纯脱敏模拟数据，未写入飞书）。';
+}
+$('dlXlsx').onclick=()=>triggerDownload(buildAutoXlsx(),'FS11-按排班自动登记表-模拟.xlsx');
+$('dlCsv').onclick=()=>triggerDownload(buildScheduledCsv(),'FS11-按排班自动登记表-模拟.csv');
+$('dlPlan').onclick=()=>triggerDownload(buildPendingPlanJson(),'FS11-飞书待填清单-模拟.json');
+$('dlPracticeXlsx').onclick=()=>triggerDownload(buildPracticeXlsx(),'FS11-独立复制练习表.xlsx');
+
+/* ===== 5. 找数与复制助手 + 在线复制练习格 + 表头改名/公式冲突拦截（FS08/09） ===== */
+const hostShifts=Object.fromEntries(sample.shifts.filter(r=>r.role==='主播').map(r=>[r.person_key,r]));
+const picks=[...document.querySelectorAll('#nine .pick button')];
+let activeHost='P1';
+let safetyMode='normal'; // 'normal' | 'formula' | 'rename'
+const practiceValues={}; // cellAddr -> string
+
+function updateSafetyButtons(){
+  [['modeNormal','normal'],['modeFormula','formula'],['modeRename','rename']].forEach(([id,m])=>{
+    $(id).classList.toggle('active',safetyMode===m);
+  });
+  const tag=$('guideModeTag'),banner=$('safetyBanner');
+  if(safetyMode==='normal'){
+    tag.textContent='FS09 · 模拟定位正常';tag.dataset.v='READY';
+    banner.hidden=true;
+    $('guideDesc').textContent='按排班时段与跨场累计差值自动计算。仅可复制已定位且无公式冲突的数值，工作台不会写入飞书。';
+  }else if(safetyMode==='formula'){
+    tag.textContent='FS09 · 公式冲突拦截';tag.dataset.v='ERROR';
+    banner.hidden=false;banner.className='notice';
+    banner.textContent='公式冲突拦截演练已触发：检测到当前班次「本班成交」目标格含公式或复杂内容（如 =SUM(...)），已禁止覆盖并移除该项复制按钮；其余无冲突格仍可核对。未写入飞书。[FORMULA]';
+    $('guideDesc').textContent='检测到目标格含公式或复杂内容，禁止覆盖。仅拦截冲突项，未写入飞书。';
+  }else{
+    tag.textContent='FS08 · 表头改名暂停';tag.dataset.v='ERROR';
+    banner.hidden=false;banner.className='notice';
+    banner.textContent='表头改名拦截演练已触发：已暂停取值。请查看下方候选列（第 7/8/9 列及 0mnCPA 页签列号指引），确认页面与表头。相似字段不会自动替换。[BUYIN_COLUMNS]';
+    $('guideDesc').textContent='已暂停取值。请看下方候选列，确认页面与表头。相似字段不会自动替换。';
+    $('pathBox').open=true;
+  }
+}
+
+function drawAssistant(key){
+  activeHost=key;
+  const r=hostShifts[key];
+  picks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demo===key)));
+  const root=$('examples');root.replaceChildren();$('clipmsg').textContent='';
+  const metrics=[['gmv','本班成交',' 元'],['followers','本班增粉',' 人'],['spend','本班消耗',' 元']];
+
+  metrics.forEach(([field,label,unit])=>{
+    const sec=node('section');
+    const val=r[field];
+    const cell=r.cells[field];
+    const steps=r.steps[field]||[];
+    sec.append(node('small',label));
+
+    if(safetyMode==='rename'){
+      sec.append(node('b','已暂停取值'));
+      sec.append(node('em','表头已改名，禁止自动替换','hold'));
+      sec.append(node('small','请先核对下方可见表第 7/8/9 列与飞书 0mnCPA 列号。'));
+      root.append(sec);
+      return;
+    }
+
+    const numEl=node('b',val==null?'待补':val+unit);
+    sec.append(numEl);
+
+    const isFormulaConflict=(safetyMode==='formula'&&field==='gmv');
+    if(isFormulaConflict){
+      sec.append(node('em','目标格含公式或复杂内容，禁止覆盖','hold'));
+    }else if(val!=null&&cell){
+      sec.append(node('em','模拟位置 '+cell));
+    }else{
+      sec.append(node('em','缺少读数，留空（严禁填 0）','hold'));
+    }
+
+    steps.forEach((st,idx)=>{
+      const prefix=steps.length>1?'第 '+(idx+1)+' 段 · ':'';
+      sec.append(node('small',prefix+st.start+' 至 '+st.end));
+      const missing=[];
+      if(st.before==null)missing.push(st.start);
+      if(st.after==null)missing.push(st.end);
+      sec.append(node('small',missing.length?'缺 '+missing.join('、')+' 的累计值':st.after+' − '+st.before));
+    });
+
+    if(!isFormulaConflict&&val!=null&&cell){
+      const btn=node('button','复制练习值','btn');
+      btn.type='button';
+      btn.dataset.copyValue=String(val);
+      btn.dataset.copyCell=cell;
+      btn.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(String(val));
+          if(btn.isConnected)$('clipmsg').textContent='已复制模拟值 '+val+'，对应练习格 '+cell+'。请直接粘贴到下方在线练习格核对（未写入飞书）。';
+        }catch{
+          if(!btn.isConnected)return;
+          $('clipmsg').textContent='浏览器未允许自动复制，请长按/选中数值 '+val+' 后手动复制到 '+cell+'。';
+          const range=document.createRange();range.selectNodeContents(numEl);
+          const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+        }
+      };
+      sec.append(btn);
+    }
+    root.append(sec);
+  });
+
+  renderPracticeGrid(r);
+}
+
+function normalizeNumText(s){
+  const t=String(s??'').trim().replace(/^[¥￥]\s*/,'').replace(/[元人]$/,'').trim();
+  return t;
+}
+function checkPracticeCell(expected,isBlankExpected,raw,addr){
+  const t=normalizeNumText(raw);
+  if(isBlankExpected){
+    if(t==='')return {cls:'ok',text:'✅ 缺数保持空白正确（仅练习校验，未写入真实飞书）'};
+    if(/^(0+(\.0+)?|0)$/.test(t))return {cls:'err',text:'❌ '+addr+' 缺少消耗读数，严禁填 0，请清空保持空白'};
+    return {cls:'err',text:'❌ '+addr+' 缺少读数，请清空保持空白（不要填写任意数字）'};
+  }
+  if(t==='')return {cls:'',text:'待粘贴：请复制上方数值后粘贴到 '+addr};
+  if(!/^\d+(\.\d{1,2})?$/.test(t))return {cls:'err',text:'❌ 格式无效：请仅粘贴纯数字（不要粘贴整行或文字）'};
+  if(Number(t)===Number(expected))return {cls:'ok',text:'✅ 核对通过（'+expected+'，仅练习校验，未写入真实飞书）'};
+  return {cls:'err',text:'❌ 数值不匹配：当前输入 '+t+'，请核对上方本班算式后重新粘贴'};
+}
+
+function renderPracticeGrid(r){
+  const rowNum=r.person_key==='P2'?4:r.person_key==='P1'?5:6;
+  const specs=[
+    {field:'gmv',addr:'F'+rowNum,title:'本班成交（元）',expected:r.gmv,blank:false},
+    {field:'followers',addr:'AK'+rowNum,title:'本班增粉（人）',expected:String(r.followers),blank:false},
+    {field:'spend',addr:'AN'+rowNum,title:'本班消耗（元）',expected:r.spend,blank:r.spend==null}
+  ];
+  $('practiceTitle').textContent='在线复制练习格 · 当前班次 '+r.person_key+'（对应 '+specs.map(s=>s.addr).join(' / ')+'）';
+  const wrap=$('practiceCells');wrap.replaceChildren();
+  specs.forEach(sp=>{
+    const box=node('div','','pcell'+(sp.blank?'':' active-target'));
+    const lbl=document.createElement('label');
+    lbl.htmlFor='prac-'+sp.addr;
+    lbl.append(node('span',sp.title),node('span',sp.addr+(sp.blank?' · 应留空':''),sp.blank?'coord blank':'coord'));
+    const inp=document.createElement('input');
+    inp.id='prac-'+sp.addr;
+    inp.type='text';
+    inp.inputMode='decimal';
+    inp.autocomplete='off';
+    inp.placeholder=sp.blank?'缺数请保持空白（勿填 0）':'粘贴 '+sp.addr+' 练习值';
+    inp.value=practiceValues[sp.addr]??'';
+    const fb=node('div','','fb');
+    const applyCheck=()=>{
+      practiceValues[sp.addr]=inp.value;
+      const res=checkPracticeCell(sp.expected,sp.blank,inp.value,sp.addr);
+      fb.className='fb'+(res.cls?' '+res.cls:'');
+      fb.textContent=res.text;
+    };
+    inp.oninput=applyCheck;
+    applyCheck();
+    box.append(lbl,inp,fb);
+    wrap.append(box);
+  });
+}
+
+$('clearPractice').onclick=()=>{
+  for(const k of Object.keys(practiceValues))delete practiceValues[k];
+  renderPracticeGrid(hostShifts[activeHost]);
+  $('clipmsg').textContent='已清空在线练习格，可重新复制粘贴校验。';
+};
+$('modeNormal').onclick=()=>{safetyMode='normal';updateSafetyButtons();drawAssistant(activeHost)};
+$('modeFormula').onclick=()=>{safetyMode='formula';updateSafetyButtons();drawAssistant(activeHost)};
+$('modeRename').onclick=()=>{safetyMode='rename';updateSafetyButtons();drawAssistant(activeHost)};
+picks.forEach(b=>b.onclick=()=>drawAssistant(b.dataset.demo));
+
+updateSafetyButtons();
+drawAssistant('P1');
+updatePairUI();
+</script>
+</body>
+</html>
